@@ -13,7 +13,7 @@
     "format": "biome check --write --no-errors-on-unmatched"
   },
   "dependencies": {
-    "dompurify": "3.4.18",
+    "dompurify": "3.5.0",
     "elkjs": "0.12.1",
     "github-markdown-css": "5.9.0",
     "marked": "18.2.0",
