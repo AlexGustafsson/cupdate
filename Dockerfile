@@ -1,4 +1,4 @@
-FROM --platform=${BUILDPLATFORM} node:26.13.1@sha256:e18c3ccdf7d71619990b0e85639f506e2028a95410999cab24cc373cbd10e0ac AS web-builder
+FROM --platform=${BUILDPLATFORM} node:26.14.0@sha256:7cac8c49096be811e6fd4b965ace0998580f863837b09ad882cc236c461ac48a AS web-builder
 
 RUN apt-get update -y && \
     apt-get install --no-install-recommends -y jq && \
@@ -43,7 +43,7 @@ RUN cat << 'EOF' | /bin/sh
   mv sbom2.spdx.json sbom.spdx.json
 EOF
 
-FROM --platform=${BUILDPLATFORM} golang:1.27.3@sha256:e519d3b0a5b285e5aa53ab9eef02bc6bbb9cb04608389b743a136a9ce75f0d1e AS osv-scanner-builder
+FROM --platform=${BUILDPLATFORM} golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS osv-scanner-builder
 
 ARG TARGETARCH
 ARG TARGETOS
@@ -70,7 +70,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     --mount=type=cache,target=/go/pkg/mod \
   GOARCH=${TARGETARCH} GOOS=${TARGETOS} CGO_ENABLED=0 go build -a -ldflags="-s -w" -o osv-scanner ./cmd/osv-scanner/main.go
 
-FROM --platform=${BUILDPLATFORM} golang:1.27.3@sha256:e519d3b0a5b285e5aa53ab9eef02bc6bbb9cb04608389b743a136a9ce75f0d1e AS builder
+FROM --platform=${BUILDPLATFORM} golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS builder
 
 WORKDIR /src
 
