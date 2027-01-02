@@ -1,11 +1,7 @@
 import type { Vulnerability } from './osv'
 
 export type NormalizedSeverity =
-  | 'critical'
-  | 'high'
-  | 'medium'
-  | 'low'
-  | 'unspecified'
+  'critical' | 'high' | 'medium' | 'low' | 'unspecified'
 
 export function normalizedSeverity(
   vulnerability: Vulnerability
